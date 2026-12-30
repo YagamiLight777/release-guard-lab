@@ -1,5 +1,7 @@
 # Release Guard | Can we ship this version?
 
+[![Release rehearsal](https://github.com/YagamiLight777/release-guard-lab/actions/workflows/check.yml/badge.svg)](https://github.com/YagamiLight777/release-guard-lab/actions/workflows/check.yml)
+
 A Python and Docker Compose lab inspired by canary deployments. A CI job starts two versions of a small HTTP service and compares their readiness before allowing a release. A second run deliberately breaks the candidate to prove the check catches a regression.
 
 ```mermaid
