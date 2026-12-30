@@ -1,0 +1,20 @@
+services:
+  stable:
+    build: .
+    healthcheck: &health
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost',8080),1).close()"]
+      interval: 2s
+      retries: 10
+  candidate:
+    build: .
+    environment:
+      FAULT: "${FAULT:-0}"
+    healthcheck: *health
+  gate:
+    build: .
+    depends_on:
+      stable:
+        condition: service_healthy
+      candidate:
+        condition: service_healthy
+    command: ["python", "gate.py", "http://stable:8080/ready", "http://candidate:8080/ready"]
